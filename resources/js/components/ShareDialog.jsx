@@ -9,12 +9,17 @@ export default function ShareDialog({ open, noteId, shareUrl, onClose }) {
     const [busy, setBusy] = useState(false);
     const [copied, setCopied] = useState(false);
 
-    const act = (method) =>
-        router[method](`/notes/${noteId}/share`, {}, {
+    const act = (method) => {
+        const visit = {
             preserveScroll: true,
             onStart: () => setBusy(true),
             onFinish: () => setBusy(false),
-        });
+        };
+
+        // router.delete(url, options) няма аргумент за данни, за разлика от post.
+        if (method === 'delete') router.delete(`/notes/${noteId}/share`, visit);
+        else router.post(`/notes/${noteId}/share`, {}, visit);
+    };
 
     const copy = async () => {
         try {

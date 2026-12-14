@@ -1,4 +1,5 @@
 import SearchBox from '../components/SearchBox';
+import CommandPalette from '../components/CommandPalette';
 import LanguageSwitcher from '../components/LanguageSwitcher';
 import Logo from '../components/Logo';
 import ThemeToggle from '../components/ThemeToggle';
@@ -23,6 +24,8 @@ export default function AppLayout({ children }) {
                     </div>
                 </div>
             </header>
+
+            <CommandPalette />
 
             <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6">{children}</main>
         </>

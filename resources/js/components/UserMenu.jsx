@@ -1,16 +1,8 @@
 import { Link, usePage } from '@inertiajs/react';
 import { useEffect, useRef, useState } from 'react';
+import initials from '../lib/initials';
 import { useT } from '../lib/i18n';
 import Icon from './Icon';
-
-function initials(name = '') {
-    const parts = name.trim().split(/\s+/).filter(Boolean);
-
-    if (parts.length === 0) return '?';
-    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-
-    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
-}
 
 const itemClasses =
     'flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm font-medium text-slate-700 hover:bg-slate-100 focus:bg-slate-100 focus:outline-none dark:text-slate-300 dark:hover:bg-slate-800 dark:focus:bg-slate-800';
@@ -104,6 +96,17 @@ export default function UserMenu() {
                         <p className="truncate text-xs text-slate-500">{user.email}</p>
                     </div>
                     <div role="separator" className="my-1 h-px bg-slate-200 dark:bg-slate-800" />
+
+                    <Link
+                        href="/profile"
+                        role="menuitem"
+                        aria-current={url.startsWith('/profile') ? 'page' : undefined}
+                        className={itemClasses}
+                        onClick={() => setOpen(false)}
+                    >
+                        <Icon name="user" className="h-4 w-4" />
+                        {t('Profile')}
+                    </Link>
 
                     <Link
                         href="/settings"

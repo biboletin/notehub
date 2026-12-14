@@ -16,11 +16,13 @@ export default function Button({
     children,
     ...props
 }) {
+    const fullWidth = !/\bw-auto\b/.test(className);
+
     return (
         <button
             type={type}
             disabled={disabled || loading}
-            className={`flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition focus:outline-none disabled:cursor-not-allowed disabled:opacity-70 ${VARIANTS[variant]} ${className}`}
+            className={`flex ${fullWidth ? 'w-full' : ''} items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition focus:outline-none disabled:cursor-not-allowed disabled:opacity-70 ${VARIANTS[variant]} ${className}`}
             {...props}
         >
             {loading && <Spinner />}

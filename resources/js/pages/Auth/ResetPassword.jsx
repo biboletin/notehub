@@ -21,7 +21,7 @@ export default function ResetPassword({ token, email }) {
             <PageHead title={t('Choose a new password')} />
 
             <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50">{t('Choose a new password')}</h1>
-            <p className="mt-2 text-sm text-slate-500">{t('Use at least 8 characters.')}</p>
+            <p className="mt-2 text-sm text-slate-500">{t('At least 8 characters, with a letter and a number.')}</p>
 
             <form onSubmit={submit} noValidate className="mt-8 space-y-5">
                 <Field label={t('Email')} htmlFor="email" error={form.errors.email}>
