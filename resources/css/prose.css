@@ -1,0 +1,203 @@
+/* Стилове за изобразен Markdown (портирани от css/shared.css на шаблона). */
+/* ============================================================
+   NoteHub shared styles — light + dark + KaTeX + line numbers
+   ============================================================ */
+
+/* --- Prose --- */
+.prose-content {
+  color: #334155; font-size: 1.0625rem; line-height: 1.75;
+  word-wrap: break-word;
+}
+.prose-content > *:first-child { margin-top: 0; }
+.prose-content > *:last-child  { margin-bottom: 0; }
+.prose-content h1, .prose-content h2, .prose-content h3, .prose-content h4 {
+  color: #0f172a; font-weight: 700; line-height: 1.3;
+  margin-top: 2rem; margin-bottom: 1rem;
+}
+.prose-content h1 { font-size: 2rem; }
+.prose-content h2 { font-size: 1.5rem; }
+.prose-content h3 { font-size: 1.25rem; }
+.prose-content h4 { font-size: 1.125rem; }
+.prose-content p { margin: 1.15rem 0; }
+.prose-content a {
+  color: #4f46e5; text-decoration: underline;
+  text-decoration-color: rgba(79,70,229,0.35);
+  text-underline-offset: 3px; transition: text-decoration-color 150ms;
+}
+.prose-content a:hover { text-decoration-color: currentColor; }
+.prose-content strong { color: #0f172a; font-weight: 600; }
+.prose-content ul, .prose-content ol { margin: 1.15rem 0; padding-left: 1.5rem; }
+.prose-content ul { list-style: disc; }
+.prose-content ol { list-style: decimal; }
+.prose-content li { margin: 0.4rem 0; padding-left: 0.15rem; }
+.prose-content li::marker { color: #94a3b8; }
+.prose-content blockquote {
+  border-left: 4px solid #c7d2fe; padding: 0.25rem 0 0.25rem 1.25rem;
+  margin: 1.5rem 0; color: #475569; font-style: italic;
+}
+.prose-content img {
+  max-width: 100%; height: auto; border-radius: 0.75rem;
+  margin: 1.5rem 0; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.08);
+}
+.prose-content hr { border: none; border-top: 1px solid #e2e8f0; margin: 2.5rem 0; }
+.prose-content table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9375rem; }
+.prose-content th, .prose-content td { border: 1px solid #e2e8f0; padding: 0.5rem 0.75rem; text-align: left; }
+.prose-content th { background: #f8fafc; font-weight: 600; color: #0f172a; }
+
+/* --- Code --- */
+.prose-content pre {
+  position: relative; background: #0f172a !important; color: #e2e8f0;
+  border-radius: 0.75rem; padding: 1.25rem 1rem !important; margin: 1.5rem 0 !important;
+  overflow-x: auto; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace !important;
+  font-size: 0.875rem; line-height: 1.7; tab-size: 2;
+}
+.prose-content pre code {
+  background: transparent !important; padding: 0 !important;
+  border-radius: 0 !important; font-size: inherit !important;
+  text-shadow: none !important;
+}
+.prose-content :not(pre) > code {
+  background: #eef2ff; color: #4338ca; padding: 0.15em 0.4em;
+  border-radius: 0.375rem; font-size: 0.875em;
+  font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 500;
+}
+
+/* --- Line numbers (FIXED) --- */
+.prose-content pre.line-numbers {
+  position: relative !important;
+  padding-left: 3.8em !important;
+  counter-reset: linenumber;
+}
+.prose-content pre.line-numbers > code {
+  position: relative;
+  white-space: inherit;
+}
+.prose-content pre.line-numbers .line-numbers-rows {
+  position: absolute;
+  pointer-events: none;
+  top: 0;           /* Align with the top of the code block */
+  left: -3.8em;     /* Pull numbers into the left padding area */
+  width: 3em;
+  letter-spacing: -1px;
+  border-right: 1px solid rgba(255,255,255,0.1);
+  user-select: none;
+  line-height: 1.7; /* Match the pre line height */
+}
+.prose-content pre.line-numbers .line-numbers-rows > span {
+  display: block;
+  counter-increment: linenumber;
+  line-height: inherit;
+}
+.prose-content pre.line-numbers .line-numbers-rows > span::before {
+  content: counter(linenumber);
+  color: #475569;
+  display: block;
+  padding-right: 0.8em;
+  text-align: right;
+}
+
+/* --- Prism fallback theme --- */
+.prose-content pre code .token.comment,
+.prose-content pre code .token.prolog,
+.prose-content pre code .token.doctype,
+.prose-content pre code .token.cdata { color: #7c8b98; font-style: italic; }
+.prose-content pre code .token.punctuation { color: #a9b7c6; }
+.prose-content pre code .token.property,
+.prose-content pre code .token.tag,
+.prose-content pre code .token.constant,
+.prose-content pre code .token.symbol,
+.prose-content pre code .token.deleted { color: #e2777a; }
+.prose-content pre code .token.boolean,
+.prose-content pre code .token.number { color: #f08d49; }
+.prose-content pre code .token.selector,
+.prose-content pre code .token.attr-name,
+.prose-content pre code .token.string,
+.prose-content pre code .token.char,
+.prose-content pre code .token.builtin,
+.prose-content pre code .token.inserted { color: #7ec699; }
+.prose-content pre code .token.operator,
+.prose-content pre code .token.entity,
+.prose-content pre code .token.url,
+.prose-content pre code .language-css .token.string,
+.prose-content pre code .style .token.string { color: #67cdcc; }
+.prose-content pre code .token.atrule,
+.prose-content pre code .token.attr-value,
+.prose-content pre code .token.keyword { color: #cc99cd; }
+.prose-content pre code .token.function,
+.prose-content pre code .token.class-name { color: #f8c555; }
+.prose-content pre code .token.regex,
+.prose-content pre code .token.important,
+.prose-content pre code .token.variable { color: #e90; }
+.prose-content pre code .token.bold,
+.prose-content pre code .token.important { font-weight: 600; }
+.prose-content pre code .token.italic { font-style: italic; }
+
+/* --- Code copy button --- */
+.code-copy-btn {
+  position: absolute; top: 0.6rem; right: 0.6rem;
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  padding: 0.3rem 0.55rem; border-radius: 0.5rem;
+  background: rgba(255,255,255,0.08); color: #cbd5e1;
+  font-size: 0.7rem; font-weight: 500;
+  border: 1px solid rgba(255,255,255,0.1); cursor: pointer;
+  transition: all 150ms; z-index: 2;
+}
+.code-copy-btn:hover { background: rgba(255,255,255,0.15); color: #fff; }
+.code-copy-btn.is-copied {
+  background: rgba(16,185,129,0.2);
+  border-color: rgba(16,185,129,0.4); color: #6ee7b7;
+}
+.code-copy-btn svg { width: 0.85rem; height: 0.85rem; }
+
+/* --- Mermaid --- */
+.mermaid-diagram {
+  margin: 1.5rem 0; padding: 1.25rem;
+  background: #f8fafc; border: 1px solid #e2e8f0;
+  border-radius: 0.75rem; text-align: center; overflow-x: auto;
+}
+.mermaid-diagram svg {
+  max-width: 100%; height: auto; display: inline-block;
+}
+.mermaid-error {
+  padding: 1rem; background: #fef2f2; border: 1px solid #fecaca;
+  border-radius: 0.5rem; color: #b91c1c;
+  font-size: 0.8125rem; text-align: left; white-space: pre-wrap;
+}
+
+/* --- KaTeX --- */
+.katex-display {
+  margin: 1.5rem 0 !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.5rem 0;
+}
+.katex { font-size: 1.05em !important; }
+.katex-error {
+  color: #b91c1c !important;
+  background: #fef2f2;
+  padding: 0.1em 0.3em;
+  border-radius: 0.25rem;
+}
+
+/* --- Dark --- */
+html.dark .prose-content { color: #cbd5e1; }
+html.dark .prose-content h1,
+html.dark .prose-content h2,
+html.dark .prose-content h3,
+html.dark .prose-content h4 { color: #f1f5f9; }
+html.dark .prose-content strong { color: #f1f5f9; }
+html.dark .prose-content a { color: #818cf8; text-decoration-color: rgba(129,140,248,.35); }
+html.dark .prose-content blockquote { border-left-color: #4338ca; color: #94a3b8; }
+html.dark .prose-content :not(pre) > code { background: #1e293b; color: #a5b4fc; }
+html.dark .prose-content hr { border-top-color: #1e293b; }
+html.dark .prose-content table { color: #cbd5e1; }
+html.dark .prose-content th { background: #1e293b; color: #f1f5f9; }
+html.dark .prose-content th,
+html.dark .prose-content td { border-color: #1e293b; }
+html.dark .mermaid-diagram { background: #0f172a; border-color: #1e293b; }
+html.dark .mermaid-error { background: #450a0a; border-color: #7f1d1d; color: #fca5a5; }
+
+html.dark .prose-content pre code { color: #e2e8f0; }
+html.dark .prose-content pre.line-numbers .line-numbers-rows { border-right-color: rgba(255,255,255,0.08); }
+html.dark .prose-content pre.line-numbers .line-numbers-rows > span::before { color: #64748b; }html.dark .katex { color: #e2e8f0; }
+html.dark .katex-error { color: #fca5a5 !important; background: #450a0a; }
