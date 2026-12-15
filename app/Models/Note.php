@@ -52,6 +52,12 @@ class Note extends Model
         ];
     }
 
+    /** Относителен адрес (/storage/…) става абсолютен — за мобилния клиент. */
+    public static function absoluteUrl(?string $url): ?string
+    {
+        return $url !== null && str_starts_with($url, '/') ? url($url) : $url;
+    }
+
     /** Кратко описание от Markdown (порт на autoExcerpt от шаблона). */
     public static function autoExcerpt(string $md, int $length = 160): string
     {

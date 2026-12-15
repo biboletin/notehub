@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\EmbedController;
 use App\Http\Controllers\FolderController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\NotesController;
@@ -18,6 +19,12 @@ Route::get('/', fn () => redirect()->route(auth()->check() ? 'notes.index' : 'lo
 
 // Публичен линк към споделена бележка (без вход).
 Route::get('/s/{token}', [ShareController::class, 'show'])->middleware('throttle:60,1')->name('share.show');
+
+// Съдържание за WebView в мобилното приложение (временен подписан адрес, без вход).
+Route::get('/m/notes/{note}', [EmbedController::class, 'show'])
+    ->middleware(['signed', 'throttle:120,1'])
+    ->whereNumber('note')
+    ->name('embed.note');
 
 Route::post('/locale', [LocaleController::class, 'update'])->name('locale.update');
 

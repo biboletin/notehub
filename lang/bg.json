@@ -210,5 +210,7 @@
     "Command palette": "Командна палитра",
     "Type a command or search...": "Въведи команда или търси...",
     "No results": "Няма резултати",
-    "Shared notes": "Споделени"
+    "Shared notes": "Споделени",
+    "Registration is disabled.": "Регистрацията е изключена.",
+    "The sign-in session has expired. Please sign in again.": "Сесията за вход е изтекла. Влез отново."
 }
