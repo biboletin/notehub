@@ -1,14 +1,34 @@
 {
-    "expo": {
-        "name": "NoteHub",
-        "slug": "notehub",
-        "scheme": "notehub",
-        "version": "1.0.0",
-        "orientation": "portrait",
-        "userInterfaceStyle": "automatic",
-        "newArchEnabled": true,
-        "ios": { "supportsTablet": true, "bundleIdentifier": "com.notehub.app" },
-        "android": { "package": "com.notehub.app" },
-        "plugins": ["expo-router", "expo-secure-store", "expo-localization"]
+  "expo": {
+    "name": "NoteHub",
+    "slug": "notehub",
+    "scheme": "notehub",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.notehub.app",
+      "infoPlist": {}
+    },
+    "android": {
+      "package": "com.notehub.app"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-localization"
+    ],
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "4ac5295e-4b0b-4eac-a94c-3bec7e6b013f"
+      }
     }
+  }
 }
